@@ -15,6 +15,10 @@ const bool KernelHeader::isValid() const {
   return m_header == Magic && m_footer == Magic;
 }
 
+const bool KernelHeader::isSalty() const {
+  return m_saltyHeader == SaltyMagic && m_saltyFooter == SaltyMagic;
+}
+
 const uint32_t* KernelHeader::stackPointer() const {
   return m_stackPointer;
 }

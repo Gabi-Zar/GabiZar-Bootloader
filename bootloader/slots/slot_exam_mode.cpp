@@ -40,12 +40,12 @@ size_t numberOfBitsAfterLeadingZeroes(int i) {
   return maxShift;
 }
 
-uint8_t SlotsExamMode::FetchSlotExamMode(const char * version, const char * Slot, const char * patchLevel) {
+uint8_t SlotsExamMode::FetchSlotExamMode(const char * version, const char * Slot, const bool isSalty) {
   // Get start and end from version and slot
   uint32_t start = 0;
   uint32_t end = 0;
   if (strcmp(Slot, "A") == 0) {
-    if (strncmp(patchLevel, "gabizar", 8) == 0) {
+    if (isSalty) {
       start = getSlotAStartExamAddress(3);
       end = getSlotAEndExamAddress(3);
     }
@@ -66,7 +66,7 @@ uint8_t SlotsExamMode::FetchSlotExamMode(const char * version, const char * Slot
     }
   }
   else if (strcmp(Slot, "B") == 0) {
-    if (strncmp(patchLevel, "gabizar", 8) == 0) {
+    if (isSalty) {
       start = getSlotBStartExamAddress(3);
       end = getSlotBEndExamAddress(3);
     }
@@ -105,16 +105,16 @@ uint8_t SlotsExamMode::FetchSlotExamMode(const char * version, const char * Slot
 
 
 
-uint8_t SlotsExamMode::FetchSlotAExamMode(const char* version, const char * patchLevel) {
-  return FetchSlotExamMode(version, "A", patchLevel);
+uint8_t SlotsExamMode::FetchSlotAExamMode(const char* version, const bool isSalty) {
+  return FetchSlotExamMode(version, "A", isSalty);
 }
 
-uint8_t SlotsExamMode::FetchSlotBExamMode(const char* version, const char * patchLevel) {
-  return FetchSlotExamMode(version, "B", patchLevel);
+uint8_t SlotsExamMode::FetchSlotBExamMode(const char* version, const bool isSalty) {
+  return FetchSlotExamMode(version, "B", isSalty);
 }
 
-uint8_t SlotsExamMode::FetchSlotKhiExamMode(const char* version, const char * patchLevel) {
-  return FetchSlotExamMode(version, "Khi", patchLevel);
+uint8_t SlotsExamMode::FetchSlotKhiExamMode(const char* version, const bool isSalty) {
+  return FetchSlotExamMode(version, "Khi", isSalty);
 }
 
 uint8_t SlotsExamMode::examFetch15(uint32_t start, uint32_t end) {
@@ -199,7 +199,7 @@ uint32_t SlotsExamMode::getSlotAStartExamAddress(int ExamVersion) {
     return SlotAExamModeBufferStartEpsilon22;
   }
   if (ExamVersion == 3) {
-    return SlotAExamModeBufferStartGabiZar;
+    return SlotAExamModeBufferStartSalty;
   }
   assert(false);
   // Should not happen
@@ -217,7 +217,7 @@ uint32_t SlotsExamMode::getSlotAEndExamAddress(int ExamVersion) {
     return SlotAExamModeBufferEndEpsilon22;
   }
   if (ExamVersion == 3) {
-    return SlotAExamModeBufferEndGabiZar;
+    return SlotAExamModeBufferEndSalty;
   }
   assert(false);
   // Should not happen
@@ -236,7 +236,7 @@ uint32_t SlotsExamMode::getSlotBStartExamAddress(int ExamVersion) {
     return SlotBExamModeBufferStartEpsilon22;
   }
   if (ExamVersion == 3) {
-    return SlotBExamModeBufferStartGabiZar;
+    return SlotBExamModeBufferStartSalty;
   }
   assert(false);
   // Should not happen
@@ -254,7 +254,7 @@ uint32_t SlotsExamMode::getSlotBEndExamAddress(int ExamVersion) {
     return SlotBExamModeBufferEndEpsilon22;
   }
   if (ExamVersion == 3) {
-    return SlotBExamModeBufferEndGabiZar;
+    return SlotBExamModeBufferEndSalty;
   }
   assert(false);
   // Should not happen

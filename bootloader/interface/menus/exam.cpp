@@ -7,7 +7,6 @@
 #include <ion/src/device/shared/drivers/external_flash.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
 Bootloader::ExamMenu::ExamMenu() : Menu(KDColorWhite, KDColorBlack, Messages::examMenuTitle, Messages::mainTitle) {
   setup();
@@ -38,11 +37,11 @@ bool zeroExternalFlash(uint32_t start, uint32_t end) {
 bool slotA_exam_submenu() {
   if (Bootloader::Slot::isFullyValid(Bootloader::Slot::A())) {
     const char * version = Bootloader::Slot::A().userlandHeader()->version();
-    const char * patchLevel = Bootloader::Slot::A().kernelHeader()->patchLevel();
+    const bool isSalty = Bootloader::Slot::A().kernelHeader()->isSalty();
     uint32_t start = 0;
     uint32_t end = 0;
 
-    if (strncmp(patchLevel, "gabizar", 8) == 0) {
+    if (isSalty) {
       start = Bootloader::ExamMode::SlotsExamMode::getSlotAStartExamAddress(3);
       end = Bootloader::ExamMode::SlotsExamMode::getSlotAEndExamAddress(3);
     }
@@ -81,11 +80,11 @@ bool slotKhi_exam_submenu() {
 bool slotB_exam_submenu() {
   if (Bootloader::Slot::isFullyValid(Bootloader::Slot::B())) {
     const char * version = Bootloader::Slot::B().userlandHeader()->version();
-    const char * patchLevel = Bootloader::Slot::B().kernelHeader()->patchLevel();
+    const bool isSalty = Bootloader::Slot::B().kernelHeader()->isSalty();
     uint32_t start = 0;
     uint32_t end = 0;
 
-    if (strncmp(patchLevel, "gabizar", 8) == 0) {
+    if (isSalty) {
       start = Bootloader::ExamMode::SlotsExamMode::getSlotBStartExamAddress(3);
       end = Bootloader::ExamMode::SlotsExamMode::getSlotBEndExamAddress(3);
     }

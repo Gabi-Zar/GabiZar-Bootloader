@@ -45,7 +45,7 @@ void Boot::busError() {
 }
 
 bool Boot::isKernelPatched(const Slot & s) {
-  if (s.userlandHeader()->isOmega() || strncmp(s.kernelHeader()->patchLevel(), "gabizar", 8) == 0) {
+  if (s.userlandHeader()->isOmega() || s.kernelHeader()->isSalty()) {
     // we don't need to patch the kernel
     return true;
   }
